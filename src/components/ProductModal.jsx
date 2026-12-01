@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { SIZES, formatPrice } from '../data/products.js'
-import { waLink } from '../config.js'
+import { SIZES } from '../data/products.js'
+import { waLink, waProductMessage } from '../config.js'
 import WhatsAppIcon from './WhatsAppIcon.jsx'
 
 export default function ProductModal({ product, onClose }) {
@@ -12,108 +12,129 @@ export default function ProductModal({ product, onClose }) {
       if (e.key === 'Escape') onClose()
     }
     document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
+    // Kunci scroll halaman di belakang (juga di iOS Safari)
+    const scrollY = window.scrollY
+    const { style } = document.body
+    style.position = 'fixed'
+    style.top = `-${scrollY}px`
+    style.left = '0'
+    style.right = '0'
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
+      style.position = ''
+      style.top = ''
+      style.left = ''
+      style.right = ''
+      window.scrollTo(0, scrollY)
     }
   }, [onClose])
 
-  const message = [
-    'Halo Oetama Apparel, saya ingin memesan:',
-    `• Kode: ${product.code} — ${product.name}`,
-    variant ? `• Varian: ${variant}` : null,
-    `• Ukuran: ${size ?? '(belum dipilih)'}`,
-    '',
-    'Apakah stoknya tersedia?',
+  const message = waProductMessage({ code: product.code, name: product.name, variant, size })
+
+  const specs = [
+    ['Fit', product.fit],
+    ['Jahitan', product.stitch],
+    ['Kancing', product.hardware],
   ]
-    .filter((l) => l !== null)
-    .join('\n')
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 md:items-center md:p-6" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-night-deep/80 md:items-center md:p-6" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={product.code}
+        aria-label={`${product.code} ${product.name}`}
         onClick={(e) => e.stopPropagation()}
-        className="fade-up grid max-h-[92vh] w-full max-w-5xl overflow-y-auto bg-paper md:grid-cols-2"
+        className="rise flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-2xl bg-cotton md:grid md:max-h-[90dvh] md:grid-cols-2 md:rounded-2xl"
       >
-        <div className="bg-white">
-          <img src={product.image} alt={`${product.code} ${product.name}`} className="h-full w-full object-contain" />
-        </div>
+        {/* Bagian yang bisa di-scroll */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain md:contents">
+          <div className="relative bg-white md:overflow-y-auto">
+            <span className="absolute left-1/2 top-2 h-1 w-10 -translate-x-1/2 rounded-full bg-ink/15 md:hidden" />
+            <img
+              src={product.image}
+              alt={`${product.code} ${product.name}`}
+              className="mx-auto max-h-[56dvh] w-auto object-contain md:max-h-none md:w-full"
+            />
+          </div>
 
-        <div className="relative flex flex-col p-6 md:p-10">
-          <button
-            onClick={onClose}
-            aria-label="Tutup"
-            className="absolute right-4 top-4 grid h-10 w-10 place-items-center border border-ink/15 text-lg hover:border-ink"
-          >
-            ×
-          </button>
+          <div className="relative flex flex-col p-6 md:overflow-y-auto md:p-10">
+            <button
+              onClick={onClose}
+              aria-label="Tutup"
+              className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-lg border border-ink/10 bg-cotton-raised text-ink-2 transition-colors hover:text-ink"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
 
-          <p className="eyebrow text-stone">{product.isNew ? 'New Arrival' : 'Koleksi'}</p>
-          <h2 className="mt-3 font-wide text-4xl font-extrabold leading-none">{product.code}</h2>
-          <p className="mt-2 text-stone">{product.name}</p>
-          <p className="mt-6 text-2xl font-semibold">{formatPrice(product.price)}</p>
+            <p className="font-mono text-xs text-ink-3">{product.isNew ? 'Rilisan baru' : 'Koleksi'}</p>
+            <h2 className="mt-3 pr-14 font-mono text-2xl font-medium md:text-3xl">{product.code}</h2>
+            <p className="mt-1 text-lg text-ink-2">{product.name}</p>
 
-          <p className="mt-6 leading-relaxed text-ink/75">{product.description}</p>
+            <p className="mt-6 leading-relaxed text-ink-2">{product.description}</p>
 
-          <dl className="mt-8 grid grid-cols-3 gap-3 border-y border-ink/10 py-5 text-sm">
-            <div>
-              <dt className="eyebrow text-[10px] text-stone">Fit</dt>
-              <dd className="mt-1.5 font-medium">{product.fit}</dd>
-            </div>
-            <div>
-              <dt className="eyebrow text-[10px] text-stone">Jahitan</dt>
-              <dd className="mt-1.5 font-medium">{product.stitch}</dd>
-            </div>
-            <div>
-              <dt className="eyebrow text-[10px] text-stone">Hardware</dt>
-              <dd className="mt-1.5 font-medium">{product.hardware}</dd>
-            </div>
-          </dl>
+            <div className="stitch mt-8 text-thread" />
+            <dl className="grid grid-cols-3 gap-4 py-5 text-sm">
+              {specs.map(([k, v]) => (
+                <div key={k}>
+                  <dt className="font-mono text-xs text-ink-3">{k}</dt>
+                  <dd className="mt-1.5 font-medium">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="stitch text-thread" />
 
-          {product.variants && (
+            {product.variants && (
+              <div className="mt-8">
+                <p className="font-mono text-xs text-ink-3">Varian</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {product.variants.map((v) => (
+                    <button
+                      key={v}
+                      onClick={() => setVariant(v)}
+                      aria-pressed={variant === v}
+                      className={`h-11 rounded-lg border px-4 text-sm transition-colors ${
+                        variant === v ? 'border-ink bg-ink text-cotton-card' : 'border-ink/10 bg-cotton-card hover:border-ink/30'
+                      }`}
+                    >
+                      {v}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="mt-8">
-              <p className="eyebrow text-stone">Varian</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {product.variants.map((v) => (
+              <p className="font-mono text-xs text-ink-3">Ukuran pinggang</p>
+              <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-9 md:grid-cols-5 lg:grid-cols-9">
+                {SIZES.map((s) => (
                   <button
-                    key={v}
-                    onClick={() => setVariant(v)}
-                    className={`border px-4 py-2.5 text-sm transition-colors ${
-                      variant === v ? 'border-ink bg-ink text-white' : 'border-ink/20 hover:border-ink'
+                    key={s}
+                    onClick={() => setSize(s)}
+                    aria-pressed={size === s}
+                    className={`h-11 rounded-lg border font-mono text-sm tabular-nums transition-colors ${
+                      size === s ? 'border-ink bg-ink text-cotton-card' : 'border-ink/10 bg-cotton-card hover:border-ink/30'
                     }`}
                   >
-                    {v}
+                    {s}
                   </button>
                 ))}
               </div>
             </div>
-          )}
 
-          <div className="mt-8">
-            <p className="eyebrow text-stone">Ukuran (pinggang)</p>
-            <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-9 md:grid-cols-5 lg:grid-cols-9">
-              {SIZES.map((s) => (
-                <button
-                  key={s}
-                  onClick={() => setSize(s)}
-                  className={`border py-2.5 text-sm transition-colors ${
-                    size === s ? 'border-ink bg-ink text-white' : 'border-ink/20 hover:border-ink'
-                  }`}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
+            {/* Tombol pesan versi desktop */}
+            <a href={waLink(message)} target="_blank" rel="noreferrer" className="btn-ink mt-10 hidden w-full md:inline-flex">
+              <WhatsAppIcon /> Tanya via WhatsApp
+            </a>
           </div>
+        </div>
 
-          <a href={waLink(message)} target="_blank" rel="noreferrer" className="btn-dark mt-10 w-full">
-            <WhatsAppIcon /> Pesan via WhatsApp
+        {/* Tombol pesan menempel di bawah pada HP, di atas home indicator iOS */}
+        <div className="pb-safe border-t border-ink/[0.08] bg-cotton px-6 pt-4 md:hidden">
+          <a href={waLink(message)} target="_blank" rel="noreferrer" className="btn-ink w-full">
+            <WhatsAppIcon /> Tanya via WhatsApp{size ? ` · ukuran ${size}` : ''}
           </a>
-          <p className="mt-3 text-center text-xs text-stone">Pesanan dikonfirmasi langsung oleh admin via WhatsApp.</p>
         </div>
       </div>
     </div>

@@ -1,85 +1,83 @@
-// Data katalog. Ubah nama, deskripsi, harga, dan ukuran sesuai stok.
-// price: isi angka (mis. 450000) untuk menampilkan harga, atau null untuk "Tanya harga".
+// Data katalog. Ubah nama, deskripsi, dan ukuran sesuai stok.
+// crop: bagian foto kolase yang tampil di kartu ('bottom' = tampak belakang & depan, 'top' = bagian atas).
 export const SIZES = [28, 29, 30, 31, 32, 33, 34, 36, 38]
 
 export const WASHES = [
   { id: 'all', label: 'Semua' },
-  { id: 'light', label: 'Light Wash' },
-  { id: 'medium', label: 'Medium Wash' },
-  { id: 'dark', label: 'Dark Wash' },
+  { id: 'light', label: 'Light wash' },
+  { id: 'medium', label: 'Medium wash' },
+  { id: 'dark', label: 'Dark wash' },
   { id: 'black', label: 'Black' },
 ]
 
 export const products = [
   {
     code: 'TR6555',
-    name: 'Vintage Light Wash',
+    name: 'Vintage light wash',
     wash: 'light',
     fit: 'Straight',
-    stitch: 'Cream rope stitch',
-    hardware: 'Kancing tembaga antik',
+    stitch: 'Rope stitch krem',
+    hardware: 'Kancing tembaga',
     description:
-      'Light wash pudar dengan efek vintage halus. Jahitan rope warna krem di saku belakang berbentuk tapal kuda, saku flap berkancing, dan kancing logam bernuansa antik.',
+      'Light wash pudar bernuansa vintage. Jahitan rope krem membentuk tapal kuda di saku belakang, saku flap berkancing, dan kancing logam warna tembaga.',
     image: '/products/tr6555.jpg',
-    price: null,
+    crop: 'bottom',
     isNew: true,
   },
   {
     code: 'TR6333',
-    name: 'Stone Blue Flap',
+    name: 'Stone blue flap',
     wash: 'medium',
-    fit: 'Slim Straight',
-    stitch: 'White double stitch',
+    fit: 'Slim straight',
+    stitch: 'Jahitan ganda putih',
     hardware: 'Kancing perak',
     description:
-      'Medium blue dengan whiskers tegas di area paha. Jahitan putih tebal kontras, saku flap belakang, dan kancing perak di saku koin depan.',
+      'Medium blue dengan whiskers jelas di paha. Jahitan putih tebal yang kontras, saku flap di belakang, dan kancing perak di saku koin depan.',
     image: '/products/tr6333.jpg',
-    price: null,
+    crop: 'bottom',
     isNew: true,
   },
   {
     code: 'TR888N',
-    name: 'Indigo Navy Stitch',
+    name: 'Indigo navy stitch',
     wash: 'dark',
     fit: 'Straight',
-    stitch: 'Putih + navy',
+    stitch: 'Putih dan navy',
     hardware: 'Kancing perunggu',
     description:
-      'Indigo gelap dengan detail jahitan dua warna — putih dan navy. Kancing perunggu, saku flap belakang, dan fading natural yang makin berkarakter seiring dipakai.',
+      'Indigo gelap dengan jahitan dua warna, putih dan navy. Kancing perunggu, saku flap di belakang, dan efek pudar di paha dan lutut.',
     image: '/products/tr888n.jpg',
-    price: null,
+    crop: 'bottom',
     isNew: false,
   },
   {
     code: 'TR6111',
-    name: 'Washed Black Red',
+    name: 'Washed black red',
     wash: 'black',
     fit: 'Straight',
-    stitch: 'Red rope stitch',
+    stitch: 'Rope stitch merah',
     hardware: 'Kancing hitam',
     description:
-      'Washed black dengan sentuhan keunguan dan jahitan merah tebal yang mencolok. Kancing hitam doff dan saku flap — pilihan paling statement di koleksi.',
+      'Washed black bernuansa keunguan dengan jahitan merah tebal. Kancing hitam doff dan saku flap di belakang.',
     image: '/products/tr6111.jpg',
-    price: null,
+    crop: 'bottom',
     isNew: false,
   },
   {
     code: 'TR-CONTRAST',
-    name: 'Contrast Edition',
+    name: 'Contrast edition',
     wash: 'dark',
     fit: 'Straight',
-    stitch: 'Putih / merah',
+    stitch: 'Putih atau merah',
     hardware: 'Kancing perak',
     description:
-      'Tersedia dua varian: raw navy dengan jahitan putih & logo merah, serta black dengan jahitan merah tebal. Sebutkan varian yang diinginkan saat memesan.',
+      'Dua varian: raw navy dengan jahitan putih dan aksen merah, atau black dengan jahitan merah tebal. Sebutkan varian yang Anda pilih saat memesan.',
     image: '/products/tr-contrast.jpg',
-    price: null,
+    crop: 'top',
     isNew: false,
-    variants: ['Navy / White', 'Black / Red'],
+    variants: ['Navy / putih', 'Black / merah'],
   },
 ]
 
-export function formatPrice(price) {
-  if (price == null) return 'Tanya harga'
-  return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price)
-}
+export const HERO_PRODUCT = products.find((p) => p.code === 'TR888N')
+

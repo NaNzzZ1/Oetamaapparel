@@ -1,17 +1,21 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { products } from '../data/products.js'
-import { INSTAGRAM, waLink } from '../config.js'
+import { HERO_PRODUCT, products } from '../data/products.js'
+import { waLink } from '../config.js'
 import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import ProductModal from '../components/ProductModal.jsx'
+import ProductPhoto from '../components/ProductPhoto.jsx'
+import HangTag from '../components/HangTag.jsx'
 
 const newArrivals = products.filter((p) => p.isNew)
 
-const pillars = [
-  { no: '01', title: 'Bahan', text: 'Denim dipilih berdasarkan berat, tekstur, dan cara ia memudar — bukan sekadar harga per meter.' },
-  { no: '02', title: 'Siluet', text: 'Potongan straight dan slim straight yang jatuh rapi, nyaman dipakai seharian.' },
-  { no: '03', title: 'Jahitan', text: 'Rope stitch tebal, saku flap berkancing, dan bartack di titik tekanan. Diperiksa satu per satu.' },
+// Hanya fakta yang terlihat di foto produk
+const details = [
+  ['Jahitan kontras', 'Benang tebal putih, krem, merah, atau navy, tergantung model. Terlihat jelas di saku dan sisi celana.'],
+  ['Saku flap berkancing', 'Saku belakang berpenutup dengan kancing logam, ditambah kancing kecil di saku koin depan.'],
+  ['Empat jenis wash', 'Light wash vintage, medium blue, indigo gelap, dan washed black.'],
+  ['Potongan straight', 'Straight dan slim straight, ukuran pinggang 28 sampai 38.'],
 ]
 
 export default function Home() {
@@ -19,57 +23,52 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-ink text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_60%)]" />
-        <div className="pointer-events-none absolute -right-40 top-10 h-[620px] w-[620px] rounded-full border border-white/[0.06]" />
-        <div className="pointer-events-none absolute -left-60 top-40 h-[760px] w-[760px] rounded-full border border-white/[0.05]" />
-
-        <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col items-center justify-center px-5 py-20 text-center md:min-h-[calc(100svh-5rem)] md:px-8">
-          <p className="eyebrow fade-up text-white/45">Denim Premium &nbsp;—&nbsp; New Arrival</p>
-
-          <h1 className="fade-up mt-8 font-wide font-black leading-[0.9] [animation-delay:120ms]">
-            <span className="block text-[15vw] md:text-[9.5rem]">OETAMA</span>
-            <span className="text-outline block text-[15vw] md:text-[9.5rem]">APPAREL</span>
-          </h1>
-
-          <p className="fade-up mt-8 max-w-xl text-lg leading-relaxed text-white/60 [animation-delay:240ms] md:text-xl">
-            Jeans premium yang dirancang dari detail — bahan, siluet, dan jahitan yang berbicara lebih keras daripada tren.
-          </p>
-
-          <div className="fade-up mt-12 flex w-full max-w-md flex-col gap-3 [animation-delay:360ms] sm:max-w-none sm:flex-row sm:justify-center">
-            <a href={waLink()} target="_blank" rel="noreferrer" className="btn-light">
-              <WhatsAppIcon /> Pesan via WhatsApp
-            </a>
-            <Link to="/katalog" className="btn-ghost-light">
-              Lihat Koleksi <span aria-hidden="true">↓</span>
-            </Link>
+      {/* Hero */}
+      <section className="bg-night text-snow">
+        <div className="mx-auto grid md:min-h-[min(calc(100svh-4rem),880px)] max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:gap-16 md:px-8">
+          <div className="rise">
+            <p className="flex items-center gap-2 font-mono text-xs text-mist">
+              <span className="h-1.5 w-1.5 rounded-full bg-copper" />
+              Rilisan baru: {newArrivals.map((p) => p.code).join(', ')}
+            </p>
+            <h1 className="font-wide mt-6 text-[34px] font-semibold leading-[1.04] sm:text-[40px] tracking-[-0.02em] md:text-[64px] md:tracking-[-0.03em]">
+              Jeans straight berjahitan tebal
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-[1.6] text-mist">
+              Dirancang dari detail: saku flap berkancing, jahitan kontras, dan wash dari light sampai washed black. Pilih
+              modelnya, pesan langsung lewat WhatsApp.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a href={waLink()} target="_blank" rel="noreferrer" className="btn-snow">
+                <WhatsAppIcon /> Tanya via WhatsApp
+              </a>
+              <Link to="/katalog" className="btn-night-raised">
+                Lihat katalog
+              </Link>
+            </div>
           </div>
 
-          <p className="eyebrow mt-16 text-white/25">
-            {newArrivals.map((p) => p.code).join('  ·  ')} &nbsp;·&nbsp; @{INSTAGRAM}
-          </p>
+          <div className="relative pb-24 md:pb-0">
+            <ProductPhoto product={HERO_PRODUCT} eager className="rounded-2xl" />
+            <HangTag product={HERO_PRODUCT} className="absolute bottom-0 left-4 md:-bottom-8 md:-left-8" />
+          </div>
         </div>
       </section>
 
-      {/* NEW ARRIVAL */}
-      <section className="bg-coal py-20 text-white md:py-28">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      {/* Rilisan baru */}
+      <section className="bg-night-card py-24 text-snow md:py-32">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow text-white/40">New Arrival</p>
-              <h2 className="mt-4 font-wide text-4xl font-black leading-none md:text-6xl">
-                RILISAN
-                <br />
-                <span className="text-outline">TERBARU.</span>
-              </h2>
+              <p className="font-mono text-xs text-dusk">Rilisan baru</p>
+              <h2 className="font-wide mt-3 text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Model terbaru</h2>
             </div>
-            <Link to="/katalog" className="eyebrow self-start border-b border-white/30 pb-1 text-white/70 hover:text-white md:self-auto">
-              Semua koleksi →
+            <Link to="/katalog" className="text-[15px] text-mist underline decoration-snow/20 underline-offset-4 transition-colors hover:text-snow hover:decoration-copper">
+              Semua model
             </Link>
           </div>
 
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:gap-14">
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-8">
             {newArrivals.map((p) => (
               <ProductCard key={p.code} product={p} onOpen={setActive} dark />
             ))}
@@ -77,54 +76,53 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT TEASER */}
-      <section className="py-20 md:py-28">
-        <div className="mx-auto grid max-w-7xl gap-14 px-5 md:grid-cols-[1.1fr_1fr] md:px-8">
+      {/* Tentang singkat */}
+      <section className="py-24 md:py-32">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-2 md:gap-16 md:px-8">
           <div>
-            <p className="eyebrow text-stone">Tentang Oetama</p>
-            <h2 className="mt-6 font-wide text-4xl font-black leading-[0.95] md:text-6xl">
-              DENIM YANG DIRANCANG, BUKAN SEKADAR DIPRODUKSI.
+            <p className="font-mono text-xs text-ink-3">Tentang Oetama</p>
+            <h2 className="font-wide mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.02em] md:text-[44px]">
+              Denim yang dirancang, bukan sekadar diproduksi
             </h2>
-          </div>
-          <div className="flex flex-col justify-end">
-            <p className="text-lg leading-relaxed text-ink/70">
-              Oetama Apparel dibangun dari keyakinan sederhana: celana jeans yang baik tidak dikejar tren — ia dibangun dari
-              detail. Setiap model kami pilihkan kainnya, tentukan siluetnya, dan periksa jahitannya sebelum layak menyandang
-              nama Oetama.
+            <p className="mt-6 max-w-lg text-lg leading-[1.6] text-ink-2">
+              Celana jeans yang baik tidak dikejar tren, ia dibangun dari detail. Setiap model kami pilihkan kainnya,
+              tentukan siluetnya, dan periksa jahitannya sebelum layak menyandang nama Oetama.
             </p>
-            <Link to="/tentang" className="btn-ghost-dark mt-8 self-start">
-              Cerita Kami →
+            <Link to="/tentang" className="btn-cotton-raised mt-8">
+              Cerita kami
             </Link>
           </div>
-        </div>
 
-        <div className="mx-auto mt-20 grid max-w-7xl gap-px border-y border-ink/10 bg-ink/10 px-0 md:grid-cols-3">
-          {pillars.map((p) => (
-            <div key={p.no} className="bg-paper px-5 py-10 md:px-8">
-              <p className="font-wide text-sm font-bold text-stone">{p.no}</p>
-              <h3 className="mt-4 font-wide text-2xl font-extrabold">{p.title}</h3>
-              <p className="mt-3 leading-relaxed text-ink/65">{p.text}</p>
-            </div>
-          ))}
+          <dl className="text-ink">
+            {details.map(([title, text], i) => (
+              <div key={title}>
+                {i > 0 && <div className="stitch text-thread" />}
+                <div className="grid gap-2 py-6 sm:grid-cols-[180px_1fr] sm:gap-6">
+                  <dt className="font-medium">{title}</dt>
+                  <dd className="leading-relaxed text-ink-2">{text}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-ink py-20 text-white md:py-28">
-        <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
-          <h2 className="font-wide text-4xl font-black leading-none md:text-6xl">
-            TEMUKAN <span className="text-outline">UKURANMU.</span>
-          </h2>
-          <p className="mx-auto mt-6 max-w-lg text-white/55">
-            Bingung pilih ukuran? Kirim tinggi, berat badan, dan ukuran pinggang biasa Anda — admin kami bantu pilihkan.
-          </p>
+      {/* Ajakan */}
+      <section className="bg-night py-24 text-snow md:py-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 md:grid-cols-[1fr_auto] md:px-8">
+          <div>
+            <h2 className="font-wide text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Ragu soal ukuran?</h2>
+            <p className="mt-4 max-w-xl text-lg leading-[1.6] text-mist">
+              Kirim tinggi, berat badan, dan ukuran pinggang yang biasa Anda pakai. Admin bantu pilihkan ukurannya.
+            </p>
+          </div>
           <a
             href={waLink('Halo Oetama Apparel, saya butuh bantuan memilih ukuran jeans.')}
             target="_blank"
             rel="noreferrer"
-            className="btn-light mt-10"
+            className="btn-snow"
           >
-            <WhatsAppIcon /> Konsultasi Ukuran
+            <WhatsAppIcon /> Tanya ukuran
           </a>
         </div>
       </section>

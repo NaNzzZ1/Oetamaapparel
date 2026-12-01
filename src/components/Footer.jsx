@@ -3,41 +3,39 @@ import { INSTAGRAM, waLink } from '../config.js'
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-3 md:px-8">
+    <footer className="bg-night-deep text-snow">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-[2fr_1fr_1fr] md:px-8">
         <div>
-          <p className="font-wide text-xl font-extrabold">
-            OETAMA <span className="text-white/45">APPAREL</span>
+          <p className="font-wide text-lg font-bold">
+            OETAMA <span className="text-dusk">APPAREL</span>
           </p>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/50">
-            Denim yang dirancang, bukan sekadar diproduksi.
-          </p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-mist">Denim yang dirancang, bukan sekadar diproduksi</p>
         </div>
         <div>
-          <p className="eyebrow text-white/40">Navigasi</p>
-          <ul className="mt-4 space-y-2 text-sm text-white/70">
-            <li><Link to="/" className="hover:text-white">Beranda</Link></li>
-            <li><Link to="/katalog" className="hover:text-white">Katalog</Link></li>
-            <li><Link to="/tentang" className="hover:text-white">Tentang</Link></li>
+          <p className="font-mono text-xs text-dusk">Halaman</p>
+          <ul className="mt-4 space-y-2 text-sm text-mist">
+            <li><Link to="/" className="transition-colors hover:text-snow">Beranda</Link></li>
+            <li><Link to="/katalog" className="transition-colors hover:text-snow">Katalog</Link></li>
+            <li><Link to="/tentang" className="transition-colors hover:text-snow">Tentang</Link></li>
           </ul>
         </div>
         <div>
-          <p className="eyebrow text-white/40">Kontak</p>
-          <ul className="mt-4 space-y-2 text-sm text-white/70">
+          <p className="font-mono text-xs text-dusk">Kontak</p>
+          <ul className="mt-4 space-y-2 text-sm text-mist">
             <li>
-              <a href={waLink()} target="_blank" rel="noreferrer" className="hover:text-white">WhatsApp</a>
+              <a href={waLink()} target="_blank" rel="noreferrer" className="transition-colors hover:text-snow">WhatsApp</a>
             </li>
             <li>
-              <a href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noreferrer" className="hover:text-white">
+              <a href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noreferrer" className="transition-colors hover:text-snow">
                 @{INSTAGRAM}
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-5 py-5 text-xs text-white/35 md:px-8">
-          © {new Date().getFullYear()} Oetama Apparel. Semua hak dilindungi.
+      <div className="border-t border-snow/[0.08]">
+        <p className="mx-auto max-w-7xl px-6 py-6 font-mono text-xs text-dusk md:px-8">
+          © {new Date().getFullYear()} Oetama Apparel
         </p>
       </div>
     </footer>

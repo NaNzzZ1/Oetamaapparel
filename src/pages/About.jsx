@@ -5,76 +5,88 @@ import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 
 const newCodes = products.filter((p) => p.isNew)
 
-const process = [
-  { title: 'Pilih kain', text: 'Kami menguji berat dan karakter denim sebelum memutuskan satu model diproduksi.' },
-  { title: 'Tentukan siluet', text: 'Pola dipotong untuk jatuh rapi: tidak terlalu ketat, tidak kedodoran.' },
-  { title: 'Jahit & detail', text: 'Rope stitch, saku flap berkancing, dan bartack di titik tekanan.' },
-  { title: 'Periksa satu per satu', text: 'Setiap pasang dicek jahitan, kancing, dan wash-nya sebelum dikirim.' },
+// Cara memesan, sesuai alur di website ini
+const steps = [
+  ['Pilih model', 'Buka katalog, saring berdasarkan wash, lalu klik model untuk melihat foto dan detailnya.'],
+  ['Pilih ukuran', 'Tentukan ukuran pinggang 28 sampai 38, dan varian bila modelnya punya lebih dari satu.'],
+  ['Kirim lewat WhatsApp', 'Tombol pesan membuka WhatsApp dengan kode, varian, dan ukuran yang sudah terisi.'],
+  ['Konfirmasi admin', 'Admin membalas pesan Anda untuk mengonfirmasi stok dan pesanan.'],
 ]
 
 export default function About() {
   return (
     <>
-      <section className="py-16 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <p className="eyebrow fade-up text-stone">Tentang Oetama</p>
-          <h1 className="fade-up mt-6 max-w-5xl font-wide text-[11vw] font-black leading-[0.92] [animation-delay:120ms] md:text-8xl">
-            DENIM YANG DIRANCANG, BUKAN SEKADAR DIPRODUKSI.
-          </h1>
+      <section className="py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <div className="rise max-w-4xl">
+            <p className="font-mono text-xs text-ink-3">Tentang Oetama</p>
+            <h1 className="font-wide mt-4 text-[34px] font-semibold leading-[1.04] sm:text-[40px] tracking-[-0.02em] md:text-[64px] md:tracking-[-0.03em]">
+              Denim yang dirancang, bukan sekadar diproduksi
+            </h1>
+          </div>
 
-          <div className="mt-16 grid gap-12 md:mt-24 md:grid-cols-2 md:gap-20">
-            <div className="space-y-6 text-lg leading-relaxed text-ink/70">
+          <div className="mt-16 grid gap-12 md:mt-24 md:grid-cols-2 md:gap-16">
+            <div className="space-y-6 text-lg leading-[1.6] text-ink-2">
               <p>
-                Oetama Apparel dibangun dari keyakinan sederhana: celana jeans yang baik tidak dikejar tren — ia dibangun
-                dari detail. Setiap model kami pilihkan kainnya, tentukan siluetnya, dan periksa jahitannya sebelum layak
+                Oetama Apparel dibangun dari keyakinan sederhana: celana jeans yang baik tidak dikejar tren, ia dibangun dari
+                detail. Setiap model kami pilihkan kainnya, tentukan siluetnya, dan periksa jahitannya sebelum layak
                 menyandang nama Oetama.
               </p>
               <p>
-                Kami tidak mengejar kuantitas. Koleksi kami kecil dan pilihan kami terukur — setiap pasang dikerjakan agar
-                kian baik seiring waktu: memudar dengan karakter, bukan dengan kerusakan.
+                Kami tidak mengejar kuantitas. Koleksi kami kecil dan pilihan kami terukur, setiap pasang dikerjakan agar kian
+                baik seiring waktu: memudar dengan karakter, bukan dengan kerusakan.
               </p>
             </div>
-            <div className="md:pt-2">
-              <blockquote className="border-l-2 border-ink pl-6 text-xl font-medium leading-relaxed">
-                New Arrival kali ini:{' '}
-                {newCodes.map((p, i) => (
-                  <span key={p.code}>
-                    {p.code} — {p.name.toLowerCase()}
-                    {i < newCodes.length - 1 ? ', dan ' : '.'}
-                  </span>
-                ))}
-              </blockquote>
-              <Link to="/katalog" className="btn-dark mt-10">
-                Lihat Katalog →
+            <div>
+              <div className="rounded-xl border border-ink/[0.08] bg-cotton-card p-6">
+                <p className="font-mono text-xs text-ink-3">Rilisan baru</p>
+                <ul className="mt-4 space-y-3">
+                  {newCodes.map((p) => (
+                    <li key={p.code} className="flex items-baseline justify-between gap-4">
+                      <span className="font-mono font-medium">{p.code}</span>
+                      <span className="text-ink-2">
+                        {p.name}, {p.fit.toLowerCase()}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Link to="/katalog" className="btn-ink mt-6">
+                Lihat katalog
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-ink py-20 text-white md:py-28">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <p className="eyebrow text-white/40">Proses</p>
-          <h2 className="mt-4 font-wide text-4xl font-black leading-none md:text-6xl">
-            DARI KAIN <span className="text-outline">KE TANGAN ANDA.</span>
-          </h2>
-          <ol className="mt-16 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((s, i) => (
-              <li key={s.title} className="bg-ink p-6 md:p-8">
-                <span className="font-wide text-5xl font-black text-white/15">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-6 font-wide text-xl font-extrabold">{s.title}</h3>
-                <p className="mt-3 leading-relaxed text-white/55">{s.text}</p>
+      <section className="bg-night py-24 text-snow md:py-32">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-[1fr_2fr] md:gap-16 md:px-8">
+          <div>
+            <p className="font-mono text-xs text-dusk">Cara memesan</p>
+            <h2 className="font-wide mt-3 text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Empat langkah</h2>
+          </div>
+          <ol>
+            {steps.map(([title, text], i) => (
+              <li key={title}>
+                {i > 0 && <div className="stitch text-thread/50" />}
+                <div className="grid grid-cols-[48px_1fr] gap-4 py-6">
+                  <span className="font-mono text-sm tabular-nums text-dusk">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3 className="text-lg font-medium">{title}</h3>
+                    <p className="mt-1 leading-relaxed text-mist">{text}</p>
+                  </div>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center md:px-8">
-          <h2 className="font-wide text-3xl font-black leading-none md:text-5xl">ADA PERTANYAAN?</h2>
-          <a href={waLink()} target="_blank" rel="noreferrer" className="btn-dark">
-            <WhatsAppIcon /> Chat Admin
+      <section className="py-24 md:py-32">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-center md:px-8">
+          <h2 className="font-wide text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Ada pertanyaan?</h2>
+          <a href={waLink()} target="_blank" rel="noreferrer" className="btn-ink">
+            <WhatsAppIcon /> Chat admin
           </a>
         </div>
       </section>
