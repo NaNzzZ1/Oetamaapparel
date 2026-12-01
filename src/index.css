@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; }
+}
+
+@layer components {
+  .font-wide {
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-stretch: 125%;
+    font-variation-settings: 'wdth' 125;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--stroke, #ffffff);
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.35em];
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-3 px-6 py-4 text-xs font-semibold uppercase tracking-[0.3em] transition-colors duration-200;
+  }
+  .btn-light { @apply btn bg-white text-ink hover:bg-paper; }
+  .btn-ghost-light { @apply btn border border-white/25 text-white hover:border-white hover:bg-white/5; }
+  .btn-dark { @apply btn bg-ink text-white hover:bg-coal; }
+  .btn-ghost-dark { @apply btn border border-ink/20 text-ink hover:border-ink; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up { animation: fadeUp 0.7s ease-out both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+}
